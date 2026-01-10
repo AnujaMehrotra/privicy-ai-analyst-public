@@ -12,7 +12,7 @@ from src.ingestion.section_tree import SectionTreeBuilder, print_tree
 from src.ingestion.chunker import SectionChunker, save_chunks
 
 ################## Only parameter to change ##################
-base_name = "C2025C00378_docx"
+base_name = "C2025C00378_pdf"
 ##############################################################
 
 # Determine document type and extractor
