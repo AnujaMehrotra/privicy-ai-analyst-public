@@ -3,12 +3,12 @@ from .block_extractor import DOCXBlockExtractor
 from typing import List
 import re
 
-from src.ingestion.models import Block
-from src.ingestion.toc_detector import TOCDetector
-from src.ingestion.front_matter import FrontMatterRemover
-from src.ingestion.heading_classifier import HeadingClassifier
-from src.ingestion.section_tree import SectionTreeBuilder, print_tree
-from src.ingestion.chunker import SectionChunker, save_chunks
+from .models import Block
+from .toc_detector import TOCDetector
+from .front_matter import FrontMatterRemover
+from .heading_classifier import HeadingClassifier
+from .section_tree import SectionTreeBuilder, print_tree
+from .chunker import SectionChunker, save_chunks
 
 extractor = DOCXBlockExtractor()
 # Directories

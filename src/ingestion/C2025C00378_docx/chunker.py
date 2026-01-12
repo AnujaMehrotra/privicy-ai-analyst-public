@@ -3,12 +3,12 @@ import hashlib
 from typing import List
 import json
 
-from src.ingestion.models import SectionNode, Chunk
+from .models import SectionNode, Chunk
 from .section_tree import HEADING_ORDER
 
 # Directories
 CONFIG_DIR = Path(__file__).resolve().parent
-PROJECT_ROOT = CONFIG_DIR.parent.parent
+PROJECT_ROOT = CONFIG_DIR.parent.parent.parent
 
 INPUT_DIR = PROJECT_ROOT / "docs"
 OUTPUT_DIR = PROJECT_ROOT / "data"

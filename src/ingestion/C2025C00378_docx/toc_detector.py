@@ -3,7 +3,7 @@ import re
 from typing import List
 from pathlib import Path
 
-from src.ingestion.models import Block
+from .models import Block
 
 class TOCDetector:
     """

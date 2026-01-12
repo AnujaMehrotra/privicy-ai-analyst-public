@@ -5,7 +5,7 @@ from docx.text.paragraph import Paragraph
 from docx.table import Table
 import re
 
-from src.ingestion.models import Block
+from src.ingestion.C2025C00378_docx.models import Block
 
 
 class DOCXBlockExtractor:

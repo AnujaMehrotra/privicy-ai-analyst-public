@@ -1,11 +1,11 @@
 from pathlib import Path
 from typing import List
-from src.ingestion.models import Block, SectionNode, Heading
-from src.ingestion.heading_classifier import HeadingClassifier
-from src.ingestion.toc_detector import TOCDetector
-from src.ingestion.front_matter import FrontMatterRemover
-from src.ingestion.docx_docs.block_extractor import DOCXBlockExtractor
-from src.ingestion.pdf_docs.block_extractor import PDFBlockExtractor
+
+from .models import Block, SectionNode, Heading
+from .heading_classifier import HeadingClassifier
+from .toc_detector import TOCDetector
+from .front_matter import FrontMatterRemover
+from .block_extractor import DOCXBlockExtractor
 
 HEADING_ORDER = {
     "part": 1,
@@ -75,7 +75,7 @@ if __name__ == "__main__":
     extractor = DOCXBlockExtractor()
     # Directories
     CONFIG_DIR = Path(__file__).resolve().parent
-    PROJECT_ROOT = CONFIG_DIR.parent.parent.parent
+    PROJECT_ROOT = CONFIG_DIR.parent.parent.parent.parent
     INPUT_DIR = PROJECT_ROOT / "docs"
 
     blocks = extractor.extract(str(INPUT_DIR / "C2025C00378.docx"))

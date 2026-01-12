@@ -2,8 +2,8 @@ from typing import List
 from pathlib import Path
 import re
 
-from src.ingestion.models import Block
-from src.ingestion.heading_classifier import HeadingClassifier
+from .models import Block
+from .heading_classifier import HeadingClassifier
 
 class FrontMatterRemover:
     """

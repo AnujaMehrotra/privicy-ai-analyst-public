@@ -1,6 +1,6 @@
 import re
 from typing import Optional
-from src.ingestion.models import Block, Heading
+from .models import Block, Heading
 
 class HeadingClassifier:
     """
