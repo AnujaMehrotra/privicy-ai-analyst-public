@@ -10,6 +10,7 @@ nltk
 
 # Vector store
 faiss-cpu>=1.7.4
+chromadb
 
 # Parsing
 python-docx>=1.1.0
