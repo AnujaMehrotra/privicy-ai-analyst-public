@@ -6,10 +6,10 @@ import json
 from src.ingestion.models import Block, SectionNode, Chunk
 from src.ingestion.schemas import HEADING_ORDER
 from .heading_classifier import HeadingClassifier
-from src.ingestion.precontent_cleaner import PreContentCleaner
+from .precontent_cleaner import PreContentCleaner
 from .block_extractor import extract_blocks_from_docx
 from .section_node import SectionTreeBuilder
-from .section_chunker import SectionChunker, save_chunks
+from .section_chunker import SectionChunker, save_chunks 
 
 if __name__ == "__main__":
     # Directories

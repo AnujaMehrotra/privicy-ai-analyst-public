@@ -1,6 +1,20 @@
 import re
+from dataclasses import dataclass, field
+from typing import Literal, Optional, List, Dict, Any
 
-from .models import Block
+@dataclass
+class Block:
+    """
+    Atomic unit extracted from DOCX.
+    One block == one paragraph or one table.
+    """
+    index: int
+    type: Literal["paragraph", "table"]
+    text: str
+    style: Optional[str] = None
+    page_number: Optional[int] = None  # DOCX will keep None, PDF will set actual page
+    role: Optional[str] = None
+    metadata: Dict[str, Optional[str]] = field(default_factory=dict)
 
 class PreContentCleaner:
     """
