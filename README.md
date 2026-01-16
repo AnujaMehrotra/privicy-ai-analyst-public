@@ -24,3 +24,14 @@ Stage 1 retrieval (cheap, wide)
 Stage 2 reranking (expensive, narrow)
   ↓
 Final context set
+
+Context shaping pipeline
+retrieve
+ → rerank
+   → filter by score
+     → authority sort
+       → dedupe by section
+         → cap to N
+           → format context
+             → generate answer
+
