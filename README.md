@@ -13,3 +13,14 @@ pdf_docs/
 ├─ chunker.py
 ├─ main.py
 
+Query
+  ↓
+Query normalization
+  ↓
+Metadata filter
+  ↓
+Stage 1 retrieval (cheap, wide)
+  ↓
+Stage 2 reranking (expensive, narrow)
+  ↓
+Final context set

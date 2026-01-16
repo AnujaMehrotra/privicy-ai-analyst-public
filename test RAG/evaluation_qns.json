@@ -1,0 +1,204 @@
+[
+  {
+    "id": "Q01",
+    "category": "definition",
+    "question": "What is personal information under the Privacy Act?",
+    "expected_chapters": ["Chapter B"],
+    "expected_sections": ["B.1"],
+    "must_contain_phrases": ["personal information", "identified", "reasonably identifiable"]
+  },
+  {
+    "id": "Q02",
+    "category": "definition",
+    "question": "What is an APP entity?",
+    "expected_chapters": ["Chapter B"],
+    "expected_sections": ["B.3"],
+    "must_contain_phrases": ["APP entity", "organisation", "agency"]
+  },
+  {
+    "id": "Q03",
+    "category": "definition",
+    "question": "What does it mean for an entity to collect personal information?",
+    "expected_chapters": ["Chapter B"],
+    "expected_sections": ["B.23"],
+    "must_contain_phrases": ["collects personal information", "inclusion in a record"]
+  },
+  {
+    "id": "Q04",
+    "category": "applicability",
+    "question": "Do the APPs apply to small businesses?",
+    "expected_chapters": ["Chapter B"],
+    "expected_sections": ["B.4"],
+    "must_contain_phrases": ["small business", "generally exempt"]
+  },
+  {
+    "id": "Q05",
+    "category": "applicability",
+    "question": "Do the APPs apply to credit reporting participants?",
+    "expected_chapters": ["Chapter A"],
+    "expected_sections": ["A.19"],
+    "must_contain_phrases": ["credit reporting participant", "APPs will apply"]
+  },
+  {
+    "id": "Q06",
+    "category": "applicability",
+    "question": "Do the APPs apply to an APP entity bound by a registered APP code?",
+    "expected_chapters": ["Chapter A"],
+    "expected_sections": ["A.20", "A.21"],
+    "must_contain_phrases": ["registered APP code", "does not replace the APPs"]
+  },
+  {
+    "id": "Q07",
+    "category": "procedural",
+    "question": "When can personal information be collected without consent?",
+    "expected_chapters": ["Chapter B"],
+    "expected_sections": ["B.36", "B.37"],
+    "must_contain_phrases": ["without consent", "permitted"]
+  },
+  {
+    "id": "Q08",
+    "category": "procedural",
+    "question": "What happens if an APP entity breaches an APP?",
+    "expected_chapters": ["Chapter A"],
+    "expected_sections": ["A.26"],
+    "must_contain_phrases": ["breach", "enforcement"]
+  },
+  {
+    "id": "Q09",
+    "category": "procedural",
+    "question": "Are APP entities responsible for acts and practices of their staff?",
+    "expected_chapters": ["Chapter A"],
+    "expected_sections": ["A.22"],
+    "must_contain_phrases": ["staff", "taken to be an act"]
+  },
+  {
+    "id": "Q10",
+    "category": "procedural",
+    "question": "When is consent required under the APPs?",
+    "expected_chapters": ["Chapter B"],
+    "expected_sections": ["B.35"],
+    "must_contain_phrases": ["consent", "required"]
+  },
+  {
+    "id": "Q11",
+    "category": "cross_reference",
+    "question": "How do the APPs interact with Part IIIA of the Privacy Act?",
+    "expected_chapters": ["Chapter A"],
+    "expected_sections": ["A.18"],
+    "must_contain_phrases": ["Part IIIA", "in addition to"]
+  },
+  {
+    "id": "Q12",
+    "category": "cross_reference",
+    "question": "Do registered APP codes replace the APPs?",
+    "expected_chapters": ["Chapter A"],
+    "expected_sections": ["A.20"],
+    "must_contain_phrases": ["does not replace", "operates in addition"]
+  },
+  {
+    "id": "Q13",
+    "category": "cross_reference",
+    "question": "Are state and territory agencies covered by the APPs?",
+    "expected_chapters": ["Chapter A"],
+    "expected_sections": ["A.29"],
+    "must_contain_phrases": ["state", "territory"]
+  },
+  {
+    "id": "Q14",
+    "category": "negative",
+    "question": "Do the APPs apply to foreign governments?",
+    "expected_chapters": [],
+    "expected_sections": [],
+    "must_not_contain_phrases": ["foreign government"]
+  },
+  {
+    "id": "Q15",
+    "category": "negative",
+    "question": "Are breaches of the APPs criminal offences?",
+    "expected_chapters": ["Chapter A"],
+    "expected_sections": ["A.26"],
+    "must_contain_phrases": ["civil penalty"],
+    "must_not_contain_phrases": ["criminal offence"]
+  },
+  {
+    "id": "Q16",
+    "category": "negative",
+    "question": "Do the APPs regulate employee payroll tax?",
+    "expected_chapters": [],
+    "expected_sections": [],
+    "must_not_contain_phrases": ["payroll tax"]
+  },
+  {
+    "id": "Q17",
+    "category": "definition",
+    "question": "What is sensitive information?",
+    "expected_chapters": ["Chapter B"],
+    "expected_sections": ["B.6"],
+    "must_contain_phrases": ["sensitive information"]
+  },
+  {
+    "id": "Q18",
+    "category": "procedural",
+    "question": "Who can consent on behalf of an individual without capacity?",
+    "expected_chapters": ["Chapter B"],
+    "expected_sections": ["B.54"],
+    "must_contain_phrases": ["capacity", "guardian"]
+  },
+  {
+    "id": "Q19",
+    "category": "procedural",
+    "question": "When is personal information considered collected in Australia?",
+    "expected_chapters": ["Chapter B"],
+    "expected_sections": ["B.22"],
+    "must_contain_phrases": ["collected in Australia"]
+  },
+  {
+    "id": "Q20",
+    "category": "definition",
+    "question": "What does it mean for an entity to hold personal information?",
+    "expected_chapters": ["Chapter B"],
+    "expected_sections": ["B.80"],
+    "must_contain_phrases": ["holds personal information"]
+  },
+  {
+    "id": "Q21",
+    "category": "applicability",
+    "question": "Do the APPs apply to contractors under a Commonwealth contract?",
+    "expected_chapters": ["Chapter A"],
+    "expected_sections": ["A.17"],
+    "must_contain_phrases": ["contracted service provider"]
+  },
+  {
+    "id": "Q22",
+    "category": "procedural",
+    "question": "What guidance do the APP guidelines provide beyond mandatory requirements?",
+    "expected_chapters": ["Chapter A"],
+    "expected_sections": ["A.2"],
+    "must_contain_phrases": ["good privacy practice"]
+  },
+  {
+    "id": "Q23",
+    "category": "cross_reference",
+    "question": "Do the APP guidelines constitute legally binding instruments?",
+    "expected_chapters": ["Chapter A"],
+    "expected_sections": ["A.3"],
+    "must_contain_phrases": ["not legally binding"]
+  },
+  {
+    "id": "Q24",
+    "category": "definition",
+    "question": "What is a record under the Privacy Act?",
+    "expected_chapters": ["Chapter B"],
+    "expected_sections": ["B.24"],
+    "must_contain_phrases": ["record", "defined"]
+  },
+  {
+    "id": "Q25",
+    "category": "negative",
+    "question": "Do the APPs apply to purely personal household activities?",
+    "expected_chapters": ["Chapter B"],
+    "expected_sections": ["B.5"],
+    "must_contain_phrases": ["personal or domestic"]
+  }
+  ]
+  
