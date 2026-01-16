@@ -15,6 +15,7 @@ docs/
 data/
 *.pdf
 *.docx
+*.json
 
 # Logs
 logs/
