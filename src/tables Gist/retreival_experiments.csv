@@ -1,0 +1,7 @@
+| Technique              | Result                 | Notes                                        |
+| ---------------------- | ---------------------- | -------------------------------------------- |
+| Query rewriting        | Marginal gains         | Some queries reformulated better, some worse |
+| Hybrid search          | Conditional            | Works well if metadata is accurate           |
+| BM25                   | Weak                   | Misses semantic matches                      |
+| Cross-encoder reranker | ✅ Best positive recall | Boosts retrieval precision significantly     |
+| Intent classification  | ✅ Helps negatives      | Reduce out-of-scope queries early            |
