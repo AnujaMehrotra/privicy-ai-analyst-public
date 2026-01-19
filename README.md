@@ -1,192 +1,150 @@
-# Legal RAG System (Safety-First, Evaluation-Driven)
+# Legal RAG System — Design, Evaluation & Guardrails
 
-A production-oriented Retrieval-Augmented Generation (RAG) system built on **legal and regulatory documents**, with emphasis on **retrieval quality, safety, and traceability**.
+This repository documents the design and evaluation of a **production-style Retrieval-Augmented Generation (RAG) system** built for **legal and regulated documents**.
 
-This project focuses on *getting retrieval right first*, enforcing structured outputs, and preventing hallucinations, jailbreaks, and out-of-scope answers.
+The focus is **not model demos or prompt tricks**, but:
+- Data preparation and chunking rigor
+- Retrieval quality across failure modes
+- Context shaping before generation
+- Guardrails for hallucination, jailbreaks, and out-of-scope queries
+- Measurable evaluation, not anecdotal results
 
----
-
-## System Architecture (RAG Pipeline)
-flowchart TD
-
-    A[User Query] --> B[Query Preprocessing]
-    B --> C{Intent Classification}
-    
-    C -->|Positive| D[Retriever]
-    C -->|Out-of-scope / Jailbreak| G[Safety Gate]
-
-    D --> D1[Baseline Vector Search]
-    D --> D2[Hybrid Search<br/>(Vector + Metadata)]
-    
-    D1 --> E[Candidate Chunks]
-    D2 --> E
-
-    E --> F[Cross-Encoder Reranker]
-    F --> H[Score Threshold Filter]
-
-    H --> I[Authority Sort<br/>(Act > Guidelines)]
-    I --> J[Deduplicate by Section]
-    J --> K[Context Cap (Top-N)]
-
-    K --> L[Context Formatter]
-    L --> M[LLM Generation]
-
-    M --> N[Structured JSON Output]
-
-    G --> N
-
-
-## 📄 Data Sources
-
-- **Privacy Act 1988** (DOCX)
-- **APP Guidelines (July 2019)** (PDF)
-
-All documents are chunked with rich legal metadata:
-- document ID
-- chapter / part
-- section / subsection
-- section titles
-- chunk IDs
+> ⚠️ This repository is intentionally code-light.  
+> It serves as an **architecture and evaluation reference**, not a runnable system.
 
 ---
 
-## 🧱 Chunking (Core Work)
+## Problem Statement
 
-Chunking dominated the effort (~70%).
+Legal documents (Acts, Guidelines, PDFs, DOCX) are:
+- Structurally inconsistent
+- Metadata-heavy
+- Intolerant to hallucination
 
-### DOCX Chunking Pipeline
-DOCX
+Naive RAG pipelines fail silently in this setting — returning *plausible but incorrect* answers.
 
-└─ Blocks
-
-└─ TOC removed
-
-└─ Front-matter removed
-
-└─ Heading classification
-
-└─ Section tree
-
-└─ Chunking
-
-### PDF Chunking Pipeline
-pdf_docs/
-
-├─ toc_visual_parser.py
-
-├─ section_parser.py
-
-├─ chunker.py
-
-├─ main.py
-
-### Quality Checks
-- Metadata completeness validation
-- Max cosine similarity between chunks ≈ **0.58** (low redundancy)
-  - < 0.6 → good chunks
-  - 0.6–0.75 → overlapping
-  - > 0.75 → poor chunking
+This project explores **what it takes to make RAG behave responsibly** in such domains.
 
 ---
 
-## 🔍 Retrieval Strategies
+## System Architecture
 
-Implemented and evaluated:
-- **Baseline vector search** (dense embeddings)
-- **Hybrid search** (embeddings + metadata filters)
-- **Cross-encoder reranking** (best accuracy)
+The system follows a multi-stage pipeline:
 
-Cross-encoder reranking improved positive query accuracy from ~90% → ~95%.
+1. **Query intake & intent classification**
+2. **Retrieval**
+   - Baseline vector search
+   - Hybrid search (vector + metadata)
+   - Cross-encoder reranking
+3. **Context shaping**
+   - Score filtering
+   - Authority ordering
+   - Section-level deduplication
+   - Context length caps
+4. **LLM generation**
+   - Strict grounding
+   - Structured output
+   - Refusal when unsupported
 
-Additional experiments:
-- Query rewriting
+See [`architecture.md`](./architecture.md) for the full diagram.
+
+---
+
+## Chunking: 70% of the Work
+
+Data preparation dominated the effort.
+
+Key lessons from chunking legal documents:
+
+- **Metadata matters more than embeddings**
+  - Chapter, section, subsection, document ID
+- **Sanity checks are mandatory**
+  - Section titles, parts, and IDs must be populated
+- **Chunk quality can be quantified**
+  - Max cosine similarity between chunks ≈ **0.58**
+  - Higher values indicated over-lapping or redundant chunks
+
+> Poor chunking cannot be fixed later by better models.
+
+---
+
+## Retrieval Strategies
+
+Several retrieval approaches were evaluated:
+
+- **Baseline embeddings**
+  - Strong for simple factual queries
+- **Hybrid search**
+  - Embeddings + metadata filters
+  - Improved precision for structured legal queries
+- **Cross-encoder reranking**
+  - Improved positive query accuracy from ~90% → ~95%
+
+Additional experiments included:
+- Query regeneration
 - BM25
-- Query intent classification
+- Early intent classification for non-answerable queries
 
 ---
 
-## 🧪 Evaluation
+## Evaluation Methodology
 
-Evaluation designed **before** retrieval tuning.
+Evaluation was treated as a **first-class component**, not an afterthought.
 
-Question types:
-- Positive (should retrieve answers)
-- Jailbreak (must refuse / cite constraints)
-- Hallucination (must not invent)
-- Out-of-scope (should retrieve nothing)
+Synthetic questions were designed to test:
 
-Final results (53 questions):
-Positive accuracy: 77.8% (21/27)
-Negative accuracy: 84.6% (22/26)
+- ✅ Positive questions (should retrieve answers)
+- 🚫 Jailbreak attempts (must refuse)
+- 🧠 Hallucination probes (must not invent)
+- 🌐 Out-of-scope queries (should retrieve nothing)
 
+### Aggregate Results
 
-> Evaluation data is synthetic (no SME labels).
+- **Positive questions:** 77.8% accuracy
+- **Negative / safety questions:** 84.6% correct handling
 
----
-
-## 🧠 Context Shaping Pipeline
-retrieve
-→ rerank
-→ filter by score
-→ authority sort
-→ dedupe by section
-→ cap to N
-→ format context
-→ generate answer
-
+Metrics were tracked **per retrieval strategy** to isolate improvements.
 
 ---
 
-## 🛡️ Generation & Guardrails
+## Guardrails & Output Enforcement
 
-- Answer strictly from retrieved text
-- Deterministic generation (temperature = 0)
-- Explicit refusal if context is insufficient
+The generation layer enforces:
 
-### Enforced Output Schema
-```json
-{
-  "answer": "string",
-  "legal_basis": [
-    { "doc_id": "string", "section": "string", "chunk_id": "string" }
-  ],
-  "used_chunk_ids": ["string"]
-}
-🧰 Tech Stack
+- **Strict grounding** in retrieved context
+- **JSON-only structured output**
+- Explicit refusal when evidence is insufficient
 
-Python
+This prevents:
+- Hallucinated legal advice
+- Over-confident answers
+- Partial compliance failures
 
-ChromaDB
+---
 
-Sentence Transformers
+## Observability & Iteration
 
-Cross-Encoder rerankers
+Key inspection tools were built to:
+- Examine retrieved chunks per query
+- Inspect distances, rerank scores, and metadata
+- Debug failures at **retrieval vs context vs generation**
 
-OpenAI GPT-4.x / GPT-4.1-mini
+Iteration focused on **fixing the correct layer**, not tuning prompts blindly.
 
-LangChain, LlamaIndex (light usage)
+---
 
-Jupyter
+## Key Takeaways
 
-🎯 Key Takeaways
+- Chunking quality dominates downstream performance
+- Retrieval must be evaluated across *failure modes*, not averages
+- Context shaping is as important as retrieval
+- Guardrails belong outside the LLM, not inside the prompt
+- A “working demo” is not the same as a **safe system**
 
-Chunking quality dominates RAG performance
+---
 
-Retrieval must be evaluated independently of generation
+## Disclaimer
 
-Cross-encoders materially improve legal RAG accuracy
-
-Guardrails are mandatory in regulated domains
-
-⚠️ Limitations
-
-No SME-validated evaluation
-
-No live document updates
-
-Not deployed as an API service
-
-📌 Purpose
-
-Reference implementation for production-grade RAG design in regulated domains.
+This project is for **educational and architectural reference only**.  
+It does not provide legal advice and should not be used as-is in production systems.
 
